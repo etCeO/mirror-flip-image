@@ -1,0 +1,50 @@
+:root{--bg:#0d1117;--panel:#161b22;--line:#2a313c;--text:#e6edf3;--mute:#9aa7b5;--a:#5eead4;--b:#f472b6;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#1d2b3d,transparent),var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main,.top,footer{max-width:1000px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+.brand{font-weight:700;font-size:1.2rem;color:var(--a);text-decoration:none}
+nav a{color:var(--mute);margin-left:18px;text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--text)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.hero{padding:56px 0 40px}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.1;margin:0 0 16px}
+h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:48px 0 12px}
+.hero p{max-width:560px;color:var(--mute)}
+.muted{color:var(--mute)}
+.btn{display:inline-block;background:var(--a);color:#06231f;border:0;border-radius:10px;padding:10px 18px;font:600 1rem inherit;font-family:inherit;cursor:pointer;text-decoration:none;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.steps{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0;color:var(--mute)}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:.9rem}
+.steps li::before{content:counter(s) ". ";color:var(--a)}
+.steps{counter-reset:s}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;background:var(--panel);transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--a);background:#10262a}
+.drop small{display:block;margin-top:12px;color:var(--mute)}
+.note{min-height:1.5em;margin:10px 0}
+.note.err{color:#ff8a8a}.note.ok{color:var(--a)}
+.controls{display:grid;gap:14px;margin:16px 0}
+.lbl{display:block;font-size:.85rem;color:var(--mute);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;transition:background .15s,border-color .15s}
+.seg button[aria-pressed="true"]{background:var(--a);color:#06231f;border-color:var(--a);font-weight:600}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+figcaption{color:var(--mute);font-size:.85rem;margin-bottom:8px}
+canvas{display:block;width:100%;height:auto;border-radius:8px;background:repeating-conic-gradient(#222 0 25%,#2c2c2c 0 50%) 0 0/16px 16px}
+.dl{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+select,input,textarea{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;width:100%}
+.dl select{width:auto}
+.ascii{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.ascii figure pre{margin:0;font:1rem/1.25 ui-monospace,Menlo,Consolas,monospace;color:var(--a);overflow-x:auto}
+form{display:grid;gap:8px;max-width:560px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+form label{font-weight:600}
+form .btn{justify-self:start;margin-top:8px}
+.trap{position:absolute;left:-9999px}
+footer{color:var(--mute);padding-top:40px;padding-bottom:40px;font-size:.9rem}
+@media(max-width:720px){.views{grid-template-columns:1fr}nav a{margin-left:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirrorline — Image Reflection Lab</title>
+<meta name="description" content="Reflect, mirror and tile images right in your browser. Nothing is uploaded.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">◧ Mirrorline</a>
+  <nav aria-label="Main"><a href="#lab">Lab</a><a href="#logic">The logic</a><a href="#feedback">Feedback</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Flip it. Mirror it. <span>Tile it.</span></h1>
+    <p>An image reflection lab grown from a Java 2D-array exercise. Everything runs in your browser, so your images never leave your device.</p>
+  </section>
+
+  <section id="lab" aria-labelledby="lab-h">
+    <h2 id="lab-h">Reflection lab</h2>
+    <ol class="steps"><li>Choose an image</li><li>Pick a reflection</li><li>Download the result</li></ol>
+
+    <div id="drop" class="drop">
+      <p><strong>Drop an image here</strong> or</p>
+      <button class="btn" id="pick" type="button">Choose image</button>
+      <button class="btn ghost" id="sample" type="button">Use sample</button>
+      <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <small>PNG, JPG or WebP, up to 15 MB. Large images are scaled down to 1200 px.</small>
+    </div>
+    <p id="msg" role="alert" class="note"></p>
+
+    <div class="controls">
+      <div><span class="lbl" id="l1">Reflect</span>
+        <div class="seg" data-group="reflect" role="group" aria-labelledby="l1">
+          <button type="button" data-v="none" aria-pressed="true">Original</button>
+          <button type="button" data-v="h" aria-pressed="false">Horizontal ↕</button>
+          <button type="button" data-v="v" aria-pressed="false">Vertical ↔</button>
+          <button type="button" data-v="hv" aria-pressed="false">Both</button>
+        </div></div>
+      <div><span class="lbl" id="l2">Compose</span>
+        <div class="seg" data-group="compose" role="group" aria-labelledby="l2">
+          <button type="button" data-v="none" aria-pressed="true">None</button>
+          <button type="button" data-v="left" aria-pressed="false">Left → right</button>
+          <button type="button" data-v="top" aria-pressed="false">Top → bottom</button>
+          <button type="button" data-v="quad" aria-pressed="false">Kaleidoscope</button>
+          <button type="button" data-v="t2" aria-pressed="false">Tile 2×2</button>
+          <button type="button" data-v="t3" aria-pressed="false">Tile 3×3</button>
+        </div></div>
+    </div>
+
+    <div class="views">
+      <figure><figcaption>Original</figcaption><canvas id="orig" aria-label="Original image" width="300" height="200"></canvas></figure>
+      <figure><figcaption>Result</figcaption><canvas id="out" aria-label="Reflected result" width="300" height="200"></canvas></figure>
+    </div>
+    <div class="dl">
+      <label for="fmt">Format</label>
+      <select id="fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select>
+      <button class="btn" id="download" type="button" disabled>Download result</button>
+    </div>
+  </section>
+
+  <section id="logic" aria-labelledby="logic-h">
+    <h2 id="logic-h">The original idea, as characters</h2>
+    <p class="muted">An interactive exploration of reflection algorithms, combining array-based logic with browser-based visual experimentation. The character grids below use the same core approach as the image transformations above.</p>
+    <div class="ascii" id="ascii"></div>
+  </section>
+
+  <section id="feedback" aria-labelledby="fb-h">
+    <h2 id="fb-h">Feedback</h2>
+    <form id="fbform" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="message">Feedback</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
+      <button class="btn" id="send" type="submit">Send feedback</button>
+      <p id="fbstatus" role="status" class="note"></p>
+    </form>
+  </section>
+</main>
+<footer>Mirrorline · built from a CPSC 231 mirror-flip project</footer>
+<script src="js/reflect.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
