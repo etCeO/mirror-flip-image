@@ -1,34 +1,85 @@
-# Mirror Flipping Images
+# Mirror Flip Image — Java Array Manipulation & Interactive Web Simulation
 
-- A program that manipulates two-dimensional character arrays by generating vertical and horizontal reflections, demonstrating array processing, indexing techniques, and transformation operations to produce mirrored versions of the original data structure.
+### �� **[Try the live website → etceo.github.io/mirror-flip-image](https://etceo.github.io/mirror-flip-image/)**
 
-## Author Info
+## Project Overview
 
-- Full Name: Ethan E. Lopez
-- Chapman Email: etlopez@chapman.edu
-- Course Number And Section: CPSC-231-01
-- Assignment Or Exercise Number: MP 1: Mirror Flipping Images
+This repository shows one idea implemented twice:
 
-## Usage
+1. **A Java program** that reflects a two-dimensional character array horizontally and vertically, using nested loops and index arithmetic.
+2. **An interactive website** that applies the same reflection logic to real images in the browser, then extends it with symmetry and tiling experiments.
 
-1. If necessary, compile the program, or run it in the selected development environment (Java).
-2. Load or define a 2D character array that represents the image to be flipped.
-3. Decide on a type of reflection:
-- Vertical Flip: Flips the image along its own vertical axis.
-- Horizontal Flip: Reflects the image across its horizontal axis.
+The Java file began as a foundational programming exercise on 2D arrays. The website adapts its algorithms to pixel data and a visual interface, and was developed with AI assistance.
 
-The program prints or writes the transformed array to the output console or to a file, depending on the implementation.
+## Original Java Implementation
 
-## Input Format
+`MirrorFlipImage.java` stores a 7×5 character "image" as a `char[][]` and prints four versions of it: the original, a horizontal reflection, a vertical reflection, and both reflections combined.
 
-- The program accepts a 2D array of characters that describe an image or pattern.
-- Each row represents a line of the array, and the individual character represents the pixel or element.
-- The input can be given directly in the code, from a file, or from user input.
+| Method | Reflection | Index mapping |
+|---|---|---|
+| `displayImage` | Prints a grid, one row per line | — |
+| `horizontalMirror` | Top ↔ bottom (rows reversed) | `out[r][c] = in[H-1-r][c]` |
+| `verticalMirror` | Left ↔ right (columns reversed) | `out[r][c] = in[r][W-1-c]` |
+| both (in `main`) | 180° rotation | `verticalMirror(horizontalMirror(image))` |
 
-## Implementation Details
+Key concepts demonstrated:
+- Two-dimensional `char` arrays
+- Nested-loop traversal and index arithmetic, with one index counting up and a second counting down
+- Building a new array for each result, so the original grid is never modified
+- Formatted console output
 
-- Nested loops are used to traverse the 2D array and perform swap operations for reflections.
-- The vertical flip reverses the elements in the rows.
-- The horizontal flip reverses the order of rows in the array.
-- The program ensures the original array is unchanged in case a copy is needed for the output.
-- Output is formatted to preserve the structure of the original array.
+## Interactive Website
+
+The site runs entirely in the browser. Images are processed locally and never uploaded.
+
+**Features**
+- Upload an image by picker or drag-and-drop (PNG, JPG or WebP, up to 15 MB), or use a built-in sample. Large images are scaled down to 1200 px.
+- **Reflect:** original, horizontal, vertical or both, matching the Java methods.
+- **Compose:** mirror the left half onto the right, mirror the top half onto the bottom, a four-way kaleidoscope, or 2×2 and 3×3 reflected tiles.
+- Original and result shown side by side, updating live.
+- Download the result as PNG, JPG or WebP.
+- A character demo that runs the Java program's grid through the ported algorithms.
+- A feedback form powered by Formspree, with validation and success and error messages.
+- Responsive layout, labelled form fields and keyboard-usable controls.
+
+**Technology:** HTML, CSS and vanilla JavaScript with the Canvas API. There are no frameworks, dependencies or build step. The site is deployed with GitHub Pages through a GitHub Actions workflow.
+
+**How the Java logic carried over:** `website/js/reflect.js` keeps the same two-pointer approach as the Java code (one index counting down from the last row or column, one counting up from the first), applied to RGBA pixel data instead of characters.
+
+## Repository Structure
+
+```text
+mirror-flip-image/
+├── MirrorFlipImage.java        # Original Java program
+├── README.md
+├── website/                    # Interactive website (static)
+│   ├── index.html
+│   ├── css/styles.css
+│   └── js/
+│       ├── reflect.js          # Reflection algorithms (ported from Java)
+│       └── app.js              # UI, upload, download, feedback form
+└── .github/workflows/pages.yml # Deploys website/ to GitHub Pages
+```
+
+## Access Instructions
+
+**Live website:** https://etceo.github.io/mirror-flip-image/
+
+**Run the Java program** (requires a JDK):
+
+```bash
+javac MirrorFlipImage.java
+java MirrorFlipImage
+```
+
+**Run the website locally:** open `website/index.html` in a browser, or serve the folder:
+
+```bash
+cd website
+python3 -m http.server 8000
+# then visit http://localhost:8000
+```
+
+## Author
+
+Ethan E. Lopez. The Java program was originally written for CPSC 231-01 (MP 1: Mirror Flipping Images) at Chapman University.
